@@ -1,0 +1,44 @@
+/* BidFlow Bid Pipeline — extends the original Phase 2 design system */
+.pipeline-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:17px}
+.pipeline-panel{padding:19px 18px 15px}
+.pipeline-toolbar{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:18px}
+.pipeline-toolbar h2{font:700 13px Manrope,sans-serif;margin:0;color:#263750}
+.pipeline-toolbar p{font-size:10px;color:#9aa4b2;margin:6px 0 0}
+.pipeline-tools{display:flex;align-items:center;gap:9px}
+.pipeline-tools .search-box{height:34px;max-width:220px}
+.pipeline-tools select{height:34px;border:1px solid var(--line);border-radius:6px;padding:0 10px;background:#fff;color:#758196;font:500 10px "DM Sans"}
+.pipeline-board{display:grid;grid-template-columns:repeat(8,minmax(205px,1fr));gap:10px;overflow-x:auto;padding:1px 1px 12px;align-items:start}
+.pipeline-column{min-width:205px;background:#f8f9fc;border:1px solid #edf0f4;border-radius:8px;padding:11px 9px;min-height:290px}
+.pipeline-column>header{padding:2px 2px 10px;border-bottom:1px solid #e9edf3;margin-bottom:9px}
+.column-title{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.column-title h3{font:700 10px Manrope,sans-serif;color:#3c4c64;margin:0}
+.column-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.dot-identified{background:#4b7ce0}.dot-review{background:#886fe0}.dot-decision{background:#6d91c9}.dot-proposal{background:#e49a4c}.dot-submitted{background:#269b70}.dot-awarded{background:#16a477}.dot-lost{background:#d77d75}.dot-tracking{background:#4e9bb7}
+.column-count{margin-left:auto;border-radius:10px;background:#edf0f5;color:#758196;padding:2px 6px;font-size:8px;font-weight:700}
+.column-total{font-size:9px;color:#9aa4b2;margin:7px 0 0 13px}
+.column-cards{display:grid;gap:8px;min-height:225px}
+.pipeline-card{background:#fff;border:1px solid #e9edf3;border-radius:7px;padding:10px;box-shadow:0 2px 5px #1b345008;cursor:grab}
+.pipeline-card:active{cursor:grabbing}
+.pipeline-card.dragging{opacity:.45}
+.pipeline-card h4{font:700 10px/1.4 Manrope,sans-serif;color:#30415b;margin:0 0 5px}
+.pipeline-number{font-size:8px;color:#9aa4b2;overflow-wrap:anywhere}
+.pipeline-agency{font-size:9px;color:#68758a;margin:8px 0 9px;line-height:1.35}
+.pipeline-card-meta{display:flex;justify-content:space-between;align-items:center;gap:5px;border-top:1px solid #f0f2f5;padding-top:8px}
+.pipeline-value{font:700 10px Manrope;color:#40516b}
+.pipeline-deadline{font-size:8px;color:#929dad;white-space:nowrap}
+.pipeline-card-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:8px;gap:6px}
+.priority-label{font-size:8px;font-weight:700}
+.priority-label.High{color:#d77d62}.priority-label.Medium{color:#c18a45}.priority-label.Low{color:#8490a3}
+.stage-select{width:100%;margin-top:8px;border:1px solid #edf0f4;border-radius:5px;background:#fbfcfe;color:#758196;padding:5px 6px;font:8px "DM Sans";cursor:pointer}
+.drop-hint{border:1px dashed #d9e0ea;border-radius:6px;padding:18px 6px;text-align:center;color:#a4adba;font-size:8px}
+.pipeline-column.drag-over{background:#f0f5ff;border-color:#9bb8f5}
+.pipeline-legend{display:flex;align-items:center;gap:15px;flex-wrap:wrap;padding-top:10px;color:#8e99a9;font-size:8px}
+.pipeline-legend span{display:flex;align-items:center;gap:5px}
+.legend-priority{width:6px;height:6px;border-radius:50%;display:inline-block}
+.legend-priority.high{background:#d77d62}.legend-priority.medium{background:#c18a45}.legend-priority.low{background:#aab3bf}
+.pipeline-legend .legend-note{margin-left:auto;color:#a4adba}
+.pipeline-add{text-decoration:none;display:inline-flex;align-items:center}
+.pipeline-add span{font-size:16px}
+@media(max-width:1150px){.pipeline-stats{gap:10px}.pipeline-stats .metric-card{padding:14px}}
+@media(max-width:900px){.pipeline-stats{grid-template-columns:repeat(2,1fr)}.pipeline-toolbar{flex-direction:column}.pipeline-tools{width:100%}.pipeline-tools .search-box{max-width:none;flex:1}}
+@media(max-width:650px){.pipeline-panel{padding:15px 12px}.pipeline-stats{gap:9px}.pipeline-stats .metric-card{padding:13px}.pipeline-stats .metric-value{font-size:21px}.pipeline-tools{flex-wrap:wrap}.pipeline-tools .search-box{min-width:100%}.pipeline-tools select{flex:1}.pipeline-legend .legend-note{margin-left:0}}

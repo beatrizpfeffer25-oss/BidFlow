@@ -1,0 +1,457 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BidFlow | Suppliers</title>
+    <link rel="icon" type="image/png" href="imagens/logo_transparente.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/suppliers.css">
+</head>
+
+<body>
+<div class="app-shell">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+
+    <a class="brand" href="index.html">
+      <span class="brand-mark"><span></span><span></span><span></span></span>
+      <span>Bid<span class="brand-light">Flow</span></span>
+    </a>
+
+    <div class="workspace-label">WORKSPACE</div>
+
+    <nav class="main-nav">
+      <a class="nav-link" href="index.html">
+        <span class="nav-icon">▦</span>Dashboard
+      </a>
+
+      <a class="nav-link" href="opportunities.html">
+        <span class="nav-icon">▤</span>Opportunities
+      </a>
+
+      <a class="nav-link" href="pipeline.html">
+        <span class="nav-icon">⇄</span>Bid pipeline
+      </a>
+
+      <a class="nav-link active" href="suppliers.html">
+        <span class="nav-icon">♧</span>Suppliers
+        <span class="nav-count" id="supplierNavCount">0</span>
+      </a>
+
+      <a class="nav-link" href="calendar.html">
+        <span class="nav-icon">▦</span>Calendar
+      </a>
+    </nav>
+
+    <div class="workspace-label tools-label">MANAGEMENT</div>
+
+    <nav class="main-nav">
+      <a class="nav-link" href="reports.html">
+        <span class="nav-icon">▧</span>Reports
+      </a>
+
+      <a class="nav-link" href="settings.html">
+        <span class="nav-icon">⚙</span>Settings
+      </a>
+    </nav>
+
+    
+
+      
+      <div class="sidebar-bottom">
+        <div class="profile">
+          <div class="avatar">BP</div>
+          <div class="profile-copy">
+            <strong>Beatriz Pfeffer</strong>
+            <span>Workspace Admin</span>
+          </div>
+          <span class="profile-more">•••</span>
+        </div>
+      </div>
+    </aside>
+
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+
+      <button class="mobile-menu" id="mobileMenu" aria-label="Toggle menu">
+        ☰
+      </button>
+
+      <div class="breadcrumb">
+        <a href="index.html">Workspace</a>
+        <span>/</span>
+        <strong>Suppliers</strong>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="date-chip">
+          <span>◷</span> November 2026
+        </div>
+
+        <button class="icon-button notification" aria-label="Notifications">
+          ♧<i></i>
+        </button>
+
+        <div class="top-avatar">BP</div>
+      </div>
+
+    </header>
+
+    <!-- PAGE HEADING -->
+    <section class="page-heading">
+
+      <div>
+        <p class="eyebrow">PROCUREMENT MANAGEMENT</p>
+        <h1>Suppliers</h1>
+        <p class="subtitle">
+          Manage supplier profiles, capabilities, and business certifications.
+        </p>
+      </div>
+
+      <button class="primary-button" id="openCreateSupplier">
+        <span>＋</span> Add supplier
+      </button>
+
+    </section>
+
+    <!-- SUPPLIER METRICS -->
+    <section class="supplier-stats">
+
+      <article class="metric-card">
+        <div class="metric-top">
+          <span>Total suppliers</span>
+          <span class="metric-icon blue">♧</span>
+        </div>
+        <div class="metric-value" id="totalSuppliers">0</div>
+        <div class="metric-foot">Registered supplier profiles</div>
+      </article>
+
+      <article class="metric-card">
+        <div class="metric-top">
+          <span>Active suppliers</span>
+          <span class="metric-icon green">✓</span>
+        </div>
+        <div class="metric-value" id="activeSuppliers">0</div>
+        <div class="metric-foot">Available for collaboration</div>
+      </article>
+
+      <article class="metric-card">
+        <div class="metric-top">
+          <span>Pending review</span>
+          <span class="metric-icon orange">◷</span>
+        </div>
+        <div class="metric-value" id="pendingSuppliers">0</div>
+        <div class="metric-foot">Awaiting qualification</div>
+      </article>
+
+      <article class="metric-card">
+        <div class="metric-top">
+          <span>SBA certified</span>
+          <span class="metric-icon purple">★</span>
+        </div>
+        <div class="metric-value" id="certifiedSuppliers">0</div>
+        <div class="metric-foot">Suppliers with SBA certifications</div>
+      </article>
+
+    </section>
+
+    <!-- SUPPLIER DIRECTORY -->
+    <section class="panel supplier-list-panel">
+
+      <div class="list-heading">
+        <div>
+          <h2>Supplier directory</h2>
+          <p>Organize vendor information and identify potential partners.</p>
+        </div>
+
+        <button class="secondary-button" id="exportSuppliersCsv">
+          ↓ Export CSV
+        </button>
+      </div>
+
+      <!-- FILTERS -->
+      <div class="filter-bar supplier-filter-bar">
+
+        <div class="search-box">
+          <span>⌕</span>
+          <input
+            id="supplierSearch"
+            type="search"
+            placeholder="Search company, contact, NAICS or capabilities..."
+          >
+        </div>
+
+        <select id="businessTypeFilter">
+          <option value="">All business types</option>
+          <option value="Small Business">Small Business</option>
+          <option value="Large Business">Large Business</option>
+          <option value="Nonprofit">Nonprofit</option>
+        </select>
+
+        <select id="supplierStatusFilter">
+          <option value="">All statuses</option>
+          <option value="Active">Active</option>
+          <option value="Pending">Pending</option>
+          <option value="Inactive">Inactive</option>
+        </select>
+
+        <select id="certificationFilter">
+          <option value="">All certifications</option>
+          <option value="8(a)">8(a)</option>
+          <option value="WOSB">WOSB</option>
+          <option value="EDWOSB">EDWOSB</option>
+          <option value="HUBZone">HUBZone</option>
+          <option value="SDVOSB">SDVOSB</option>
+          <option value="SDB">SDB</option>
+          <option value="VOSB">VOSB</option>
+        </select>
+
+      </div>
+
+      <!-- TABLE -->
+      <div class="table-scroll">
+
+        <table class="supplier-table">
+
+          <thead>
+            <tr>
+              <th>COMPANY</th>
+              <th>CONTACT</th>
+              <th>BUSINESS TYPE</th>
+              <th>NAICS / PSC</th>
+              <th>CERTIFICATIONS</th>
+              <th>STATUS</th>
+              <th></th>
+            </tr>
+          </thead>
+
+          <tbody id="supplierTableBody">
+            <!-- Supplier records will be rendered by JavaScript -->
+          </tbody>
+
+        </table>
+
+      </div>
+
+      <div class="list-footer">
+        <span id="supplierShownCount">Showing 0 suppliers</span>
+        <span>Demo records · Fictional data</span>
+      </div>
+
+    </section>
+
+    <footer class="footer">
+      <span>© 2026 BidFlow. Procurement, organized.</span>
+      <span>Suppliers module · Sample data</span>
+    </footer>
+
+  </main>
+</div>
+
+<!-- ADD / EDIT SUPPLIER MODAL -->
+<dialog id="supplierModal">
+
+  <form id="supplierForm">
+
+    <div class="dialog-heading">
+      <div>
+        <p class="eyebrow" id="supplierFormEyebrow">NEW RECORD</p>
+        <h2 id="supplierFormTitle">Add supplier</h2>
+      </div>
+
+      <button
+        type="button"
+        class="close-dialog"
+        id="closeSupplierModal"
+        aria-label="Close"
+      >×</button>
+    </div>
+
+    <input type="hidden" name="supplierId">
+
+    <div class="form-grid supplier-form-grid">
+
+      <label class="span-2">
+        Company name *
+        <input
+          name="company"
+          required
+          maxlength="120"
+          placeholder="e.g. ABC Technology Solutions"
+        >
+      </label>
+
+      <label>
+        Contact person
+        <input
+          name="contact"
+          placeholder="Full name"
+        >
+      </label>
+
+      <label>
+        Email
+        <input
+          name="email"
+          type="email"
+          placeholder="contact@company.com"
+        >
+      </label>
+
+      <label>
+        Phone
+        <input
+          name="phone"
+          type="tel"
+          placeholder="+1 202 555 0100"
+        >
+      </label>
+
+      <label>
+        Website
+        <input
+          name="website"
+          type="url"
+          placeholder="https://company.com"
+        >
+      </label>
+
+      <label>
+        Business type *
+        <select name="businessType" required>
+          <option value="Small Business">Small Business</option>
+          <option value="Large Business">Large Business</option>
+          <option value="Nonprofit">Nonprofit</option>
+        </select>
+      </label>
+
+      <label>
+        Supplier status
+        <select name="status">
+          <option value="Active">Active</option>
+          <option value="Pending">Pending</option>
+          <option value="Inactive">Inactive</option>
+        </select>
+      </label>
+
+      <label class="span-2">
+        NAICS codes
+        <input
+          name="naics"
+          placeholder="e.g. 541512, 541511, 541519"
+        >
+      </label>
+
+      <label class="span-2">
+        PSC codes
+        <input
+          name="psc"
+          placeholder="e.g. D302, D307"
+        >
+      </label>
+
+      <label class="span-2">
+        Capabilities / Specialties
+        <textarea
+          name="capabilities"
+          rows="3"
+          placeholder="Describe the supplier's services, products, and technical capabilities..."
+        ></textarea>
+      </label>
+
+      <!-- SBA CERTIFICATIONS -->
+      <div class="span-2 certification-field">
+
+        <span class="field-title">SBA certifications</span>
+
+        <div class="certification-options">
+
+          <label>
+            <input type="checkbox" name="certifications" value="8(a)">
+            8(a)
+          </label>
+
+          <label>
+            <input type="checkbox" name="certifications" value="WOSB">
+            WOSB
+          </label>
+
+          <label>
+            <input type="checkbox" name="certifications" value="EDWOSB">
+            EDWOSB
+          </label>
+
+          <label>
+            <input type="checkbox" name="certifications" value="HUBZone">
+            HUBZone
+          </label>
+
+          <label>
+            <input type="checkbox" name="certifications" value="SDVOSB">
+            SDVOSB
+          </label>
+
+          <label>
+            <input type="checkbox" name="certifications" value="SDB">
+            SDB
+          </label>
+
+          <label>
+            <input type="checkbox" name="certifications" value="VOSB">
+            VOSB
+          </label>
+
+        </div>
+
+      </div>
+
+      <label class="span-2">
+        Additional notes
+        <textarea
+          name="notes"
+          rows="3"
+          placeholder="Add supplier qualification notes, past performance, or partnership details..."
+        ></textarea>
+      </label>
+
+    </div>
+
+    <p class="form-note">
+      Fields marked with * are required. Certification selections are for supplier tracking purposes.
+    </p>
+
+    <div class="dialog-actions">
+      <button
+        type="button"
+        class="secondary-button"
+        id="cancelSupplierModal"
+      >
+        Cancel
+      </button>
+
+      <button type="submit" class="primary-button">
+        Save supplier
+      </button>
+    </div>
+
+  </form>
+</dialog>
+
+<script src="js/store.js"></script>
+    <script src="js/suppliers.js"></script>
+
+</body>
+</html>
+

@@ -1,0 +1,579 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BidFlow | Opportunities</title>
+  <link rel="icon" type="image/png" href="imagens/logo_transparente.png">
+
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/opportunities.css">
+</head>
+
+<body>
+
+<div class="app-shell">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+
+    <a class="brand" href="index.html">
+      <span class="brand-mark">
+        <span></span>
+        <span></span>
+        <span></span>
+      </span>
+
+      <span>
+        Bid<span class="brand-light">Flow</span>
+      </span>
+    </a>
+
+    <div class="workspace-label">WORKSPACE</div>
+
+    <nav class="main-nav">
+
+      <a class="nav-link" href="index.html">
+        <span class="nav-icon">▦</span>
+        Dashboard
+      </a>
+
+      <a class="nav-link active" href="opportunities.html">
+        <span class="nav-icon">▤</span>
+        Opportunities
+        <span class="nav-count" id="navCount">8</span>
+      </a>
+
+      <a class="nav-link" href="pipeline.html">
+        <span class="nav-icon">⇄</span>
+        Bid pipeline
+      </a>
+
+      <a class="nav-link" href="suppliers.html">
+        <span class="nav-icon">♧</span>
+        Suppliers
+      </a>
+
+      <a class="nav-link" href="calendar.html">
+        <span class="nav-icon">▦</span>
+        Calendar
+      </a>
+
+    </nav>
+
+    <div class="workspace-label tools-label">MANAGEMENT</div>
+
+    <nav class="main-nav">
+
+      <a class="nav-link" href="reports.html">
+        <span class="nav-icon">▧</span>
+        Reports
+      </a>
+
+      <a class="nav-link" href="settings.html">
+        <span class="nav-icon">⚙</span>
+        Settings
+      </a>
+
+    </nav>
+
+    <div class="sidebar-bottom">
+
+      <div class="profile">
+
+        <div class="avatar">BP</div>
+
+        <div class="profile-copy">
+          <strong>Beatriz Pfeffer</strong>
+          <span>Workspace Admin</span>
+        </div>
+
+        <span class="profile-more">•••</span>
+
+      </div>
+
+    </div>
+
+  </aside>
+
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+
+      <button
+        class="mobile-menu"
+        id="mobileMenu"
+        aria-label="Toggle menu"
+      >
+        ☰
+      </button>
+
+      <div class="breadcrumb">
+        <a href="index.html">Workspace</a>
+        <span>/</span>
+        <strong>Opportunities</strong>
+      </div>
+
+      <div class="topbar-actions">
+
+        <div class="date-chip">
+          <span>◷</span>
+          November 2026
+        </div>
+
+        <button
+          class="icon-button notification"
+          aria-label="Notifications"
+        >
+          ♧
+          <i></i>
+        </button>
+
+        <div class="top-avatar">BP</div>
+
+      </div>
+
+    </header>
+
+
+    <!-- PAGE HEADING -->
+    <section class="page-heading">
+
+      <div>
+        <p class="eyebrow">PROCUREMENT MANAGEMENT</p>
+
+        <h1>Opportunities</h1>
+
+        <p class="subtitle">
+          Manage, qualify, and track your government contracting opportunities.
+        </p>
+      </div>
+
+      <button class="primary-button" id="openCreate">
+        <span>＋</span>
+        Add opportunity
+      </button>
+
+    </section>
+
+
+    <!-- OPPORTUNITY METRICS -->
+    <section class="opp-stats">
+
+      <article class="metric-card">
+
+        <div class="metric-top">
+          <span>All opportunities</span>
+          <span class="metric-icon blue">▤</span>
+        </div>
+
+        <div class="metric-value" id="allCount">8</div>
+
+        <div class="metric-foot">
+          Across all procurement sources
+        </div>
+
+      </article>
+
+
+      <article class="metric-card">
+
+        <div class="metric-top">
+          <span>Open</span>
+          <span class="metric-icon purple">◷</span>
+        </div>
+
+        <div class="metric-value" id="openCount">6</div>
+
+        <div class="metric-foot">
+          Accepting responses / under review
+        </div>
+
+      </article>
+
+
+      <article class="metric-card">
+
+        <div class="metric-top">
+          <span>Closing soon</span>
+          <span class="metric-icon orange">!</span>
+        </div>
+
+        <div class="metric-value" id="closingCount">3</div>
+
+        <div class="metric-foot">
+          Deadlines within 14 days
+        </div>
+
+      </article>
+
+
+      <article class="metric-card">
+
+        <div class="metric-top">
+          <span>Total estimated value</span>
+          <span class="metric-icon green">$</span>
+        </div>
+
+        <div class="metric-value" id="valueCount">$12.4M</div>
+
+        <div class="metric-foot">
+          Sum of listed opportunity values
+        </div>
+
+      </article>
+
+    </section>
+
+
+    <!-- OPPORTUNITY TRACKER -->
+    <section class="panel opp-list-panel">
+
+      <div class="list-heading">
+
+        <div>
+          <h2>Opportunity tracker</h2>
+
+          <p>
+            Review and organize procurement leads in one place.
+          </p>
+        </div>
+
+        <button class="secondary-button" id="exportCsv">
+          ↓ Export CSV
+        </button>
+
+      </div>
+
+
+      <!-- FILTER BAR -->
+      <div class="filter-bar">
+
+        <div class="search-box">
+          <span>⌕</span>
+
+          <input
+            id="search"
+            type="search"
+            placeholder="Search title, solicitation number, agency or NAICS..."
+          >
+        </div>
+
+
+        <select id="agencyFilter">
+          <option value="">All agencies</option>
+        </select>
+
+
+        <select id="statusFilter">
+          <option value="">All statuses</option>
+          <option>Identified</option>
+          <option>Under Review</option>
+          <option>Go / No-Go</option>
+          <option>In Proposal</option>
+          <option>Submitted</option>
+          <option>Tracking</option>
+          <option>Awarded</option>
+          <option>Lost</option>
+        </select>
+
+
+        <select id="sourceFilter">
+          <option value="">All sources</option>
+          <option>SAM.gov</option>
+          <option>HigherGov</option>
+          <option>Agency Portal</option>
+          <option>GovWin</option>
+        </select>
+
+      </div>
+
+
+      <!-- OPPORTUNITY TABLE -->
+      <div class="table-scroll">
+
+        <table class="opportunity-table">
+
+          <thead>
+            <tr>
+              <th>OPPORTUNITY</th>
+              <th>AGENCY</th>
+              <th>NAICS / PSC</th>
+              <th>SOURCE</th>
+              <th>DEADLINE</th>
+              <th>EST. VALUE</th>
+              <th>STATUS</th>
+              <th></th>
+            </tr>
+          </thead>
+
+          <tbody id="opportunityBody">
+          </tbody>
+
+        </table>
+
+      </div>
+
+
+      <!-- TABLE FOOTER -->
+      <div class="list-footer">
+
+        <span id="shownCount">
+          Showing 8 opportunities
+        </span>
+
+        <span>
+          Demo records · Fictional data
+        </span>
+
+      </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+      <span>
+        © 2026 BidFlow. Procurement, organized.
+      </span>
+
+      <span>
+        Opportunities module · Sample data
+      </span>
+
+    </footer>
+
+  </main>
+
+</div>
+
+
+<!-- ADD / EDIT OPPORTUNITY MODAL -->
+<dialog id="opportunityModal">
+
+  <form id="opportunityForm">
+
+    <!-- MODAL HEADER -->
+    <div class="dialog-heading">
+
+      <div>
+        <p class="eyebrow" id="formEyebrow">
+          NEW RECORD
+        </p>
+
+        <h2 id="formTitle">
+          Add opportunity
+        </h2>
+      </div>
+
+      <button
+        type="button"
+        class="close-dialog"
+        id="closeModal"
+        aria-label="Close"
+      >
+        ×
+      </button>
+
+    </div>
+
+
+    <input type="hidden" name="recordId">
+
+
+    <!-- FORM FIELDS -->
+    <div class="form-grid">
+
+      <label class="span-2">
+        Opportunity title *
+
+        <input
+          name="title"
+          required
+          maxlength="120"
+          placeholder="e.g. IT Support Services"
+        >
+      </label>
+
+
+      <label>
+        Solicitation number *
+
+        <input
+          name="solicitation"
+          required
+          placeholder="e.g. 36C10B26R0001"
+        >
+      </label>
+
+
+      <label>
+        Agency *
+
+        <input
+          name="agency"
+          required
+          placeholder="e.g. Department of Veterans Affairs"
+        >
+      </label>
+
+
+      <label>
+        NAICS code
+
+        <input
+          name="naics"
+          inputmode="numeric"
+          maxlength="6"
+          placeholder="e.g. 541512"
+        >
+      </label>
+
+
+      <label>
+        PSC code
+
+        <input
+          name="psc"
+          maxlength="4"
+          placeholder="e.g. D302"
+        >
+      </label>
+
+
+      <label>
+        Source
+
+        <select name="source">
+          <option>SAM.gov</option>
+          <option>HigherGov</option>
+          <option>GovWin</option>
+          <option>Agency Portal</option>
+        </select>
+      </label>
+
+
+      <label>
+        Estimated value
+
+        <input
+          name="value"
+          placeholder="e.g. 2500000"
+        >
+      </label>
+
+
+      <label>
+        Publication date
+
+        <input
+          name="published"
+          type="date"
+        >
+      </label>
+
+
+      <label>
+        Submission deadline *
+
+        <input
+          name="deadline"
+          type="date"
+          required
+        >
+      </label>
+
+
+      <label>
+        Status
+
+        <select name="status">
+          <option>Identified</option>
+          <option>Under Review</option>
+          <option>Go / No-Go</option>
+          <option>In Proposal</option>
+          <option>Submitted</option>
+          <option>Tracking</option>
+          <option>Awarded</option>
+          <option>Lost</option>
+        </select>
+      </label>
+
+
+      <label>
+        Priority
+
+        <select name="priority">
+          <option>Medium</option>
+          <option>High</option>
+          <option>Low</option>
+        </select>
+      </label>
+
+
+      <label class="span-2">
+        Notes
+
+        <textarea
+          name="notes"
+          rows="3"
+          placeholder="Add qualification notes, requirements, incumbent details..."
+        ></textarea>
+      </label>
+
+    </div>
+
+
+    <!-- FORM NOTE -->
+    <p class="form-note">
+      Fields marked with * are required.
+      Use a numeric amount for estimated value (USD).
+    </p>
+
+
+    <!-- MODAL ACTIONS -->
+    <div class="dialog-actions">
+
+      <button
+        type="button"
+        class="secondary-button"
+        id="cancelModal"
+      >
+        Cancel
+      </button>
+
+      <button
+        type="submit"
+        class="primary-button"
+      >
+        Save opportunity
+      </button>
+
+    </div>
+
+  </form>
+
+</dialog>
+
+
+<!-- JAVASCRIPT -->
+<script src="js/store.js"></script>
+  <script src="js/opportunities.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,262 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="BidFlow procurement reports and analytics" />
+  <title>BidFlow | Reports</title>
+    <link rel="icon" type="image/png" href="imagens/logo_transparente.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/reports.css" />
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="index.html" aria-label="BidFlow home">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span>Bid<span class="brand-light">Flow</span></span>
+      </a>
+
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link" href="index.html"><span class="nav-icon">▦</span>Dashboard</a>
+        <a class="nav-link" href="opportunities.html"><span class="nav-icon">▤</span>Opportunities</a>
+        <a class="nav-link" href="pipeline.html"><span class="nav-icon">⇄</span>Bid pipeline</a>
+        <a class="nav-link" href="suppliers.html"><span class="nav-icon">♧</span>Suppliers</a>
+        <a class="nav-link" href="calendar.html"><span class="nav-icon">▦</span>Calendar</a>
+      </nav>
+
+      <div class="workspace-label tools-label">MANAGEMENT</div>
+      <nav class="main-nav" aria-label="Management navigation">
+        <a class="nav-link active" href="reports.html"><span class="nav-icon">▧</span>Reports</a>
+        <a class="nav-link" href="settings.html"><span class="nav-icon">⚙</span>Settings</a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="profile">
+          <div class="avatar">BP</div>
+          <div class="profile-copy">
+            <strong>Beatriz Pfeffer</strong>
+            <span>Workspace Admin</span>
+          </div>
+          <span class="profile-more">•••</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Toggle menu">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <strong>Reports</strong></div>
+        <div class="topbar-actions">
+          <div class="date-chip"><span>◷</span> <span id="reportDateLabel">November 2026</span></div>
+          <button class="icon-button notification" aria-label="Notifications">♧<i></i></button>
+          <div class="top-avatar">BP</div>
+        </div>
+      </header>
+
+      <section class="page-heading reports-heading">
+        <div>
+          <p class="eyebrow">DATA & PERFORMANCE</p>
+          <h1>Reports & Analytics</h1>
+          <p class="subtitle">Monitor procurement performance and track your bidding results.</p>
+        </div>
+        <button class="primary-button" id="exportReport">
+          <span>↓</span> Export report
+        </button>
+      </section>
+
+      <section class="report-toolbar">
+        <div>
+          <span class="toolbar-label">REPORT PERIOD</span>
+          <select id="periodFilter" aria-label="Select report period">
+            <option value="30">Last 30 days</option>
+            <option value="90" selected>Last 90 days</option>
+            <option value="365">Last 12 months</option>
+            <option value="all">All time</option>
+          </select>
+        </div>
+        <div class="report-updated">
+          <span class="update-dot"></span>
+          Data from your BidFlow workspace
+        </div>
+      </section>
+
+      <section class="report-stats">
+        <article class="metric-card">
+          <div class="metric-top">
+            <span>Total opportunities</span>
+            <span class="metric-icon blue">▤</span>
+          </div>
+          <div class="metric-value" id="reportTotal">0</div>
+          <div class="metric-foot"><span>Records in selected period</span></div>
+        </article>
+
+        <article class="metric-card">
+          <div class="metric-top">
+            <span>Estimated pipeline value</span>
+            <span class="metric-icon purple">$</span>
+          </div>
+          <div class="metric-value" id="reportValue">$0</div>
+          <div class="metric-foot"><span>Combined estimated value</span></div>
+        </article>
+
+        <article class="metric-card">
+          <div class="metric-top">
+            <span>Proposals submitted</span>
+            <span class="metric-icon orange">↗</span>
+          </div>
+          <div class="metric-value" id="reportSubmitted">0</div>
+          <div class="metric-foot"><span>Submitted opportunities</span></div>
+        </article>
+
+        <article class="metric-card">
+          <div class="metric-top">
+            <span>Contracts won</span>
+            <span class="metric-icon green">✓</span>
+          </div>
+          <div class="metric-value" id="reportWon">0</div>
+          <div class="metric-foot"><span id="winRate">0% win rate</span></div>
+        </article>
+      </section>
+
+      <section class="reports-chart-grid">
+        <article class="panel report-panel">
+          <div class="panel-heading">
+            <div>
+              <h2>Opportunity activity</h2>
+              <p>Opportunities created over time</p>
+            </div>
+            <span class="chart-caption">Monthly overview</span>
+          </div>
+          <div class="report-chart-wrap">
+            <canvas id="monthlyChart"></canvas>
+          </div>
+        </article>
+
+        <article class="panel report-panel status-report-panel">
+          <div class="panel-heading">
+            <div>
+              <h2>Opportunities by status</h2>
+              <p>Current pipeline distribution</p>
+            </div>
+          </div>
+          <div class="status-chart-wrap">
+            <canvas id="reportStatusChart"></canvas>
+          </div>
+          <div class="status-summary" id="statusSummary"></div>
+        </article>
+      </section>
+
+      <section class="reports-lower-grid">
+        <article class="panel agency-panel">
+          <div class="panel-heading">
+            <div>
+              <h2>Top agencies</h2>
+              <p>Agencies with the most opportunities</p>
+            </div>
+          </div>
+          <div id="agencyRanking" class="agency-ranking"></div>
+        </article>
+
+        <article class="panel performance-panel">
+          <div class="panel-heading">
+            <div>
+              <h2>Performance summary</h2>
+              <p>Key indicators for your bidding activity</p>
+            </div>
+          </div>
+          <div class="performance-list">
+            <div class="performance-item">
+              <div>
+                <span>Active opportunities</span>
+                <small>Identified and under review</small>
+              </div>
+              <strong id="activeCount">0</strong>
+            </div>
+            <div class="performance-item">
+              <div>
+                <span>In proposal</span>
+                <small>Currently being prepared</small>
+              </div>
+              <strong id="proposalCount">0</strong>
+            </div>
+            <div class="performance-item">
+              <div>
+                <span>Submitted</span>
+                <small>Awaiting a decision</small>
+              </div>
+              <strong id="submittedCount">0</strong>
+            </div>
+            <div class="performance-item">
+              <div>
+                <span>Lost opportunities</span>
+                <small>Not awarded</small>
+              </div>
+              <strong id="lostCount">0</strong>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="panel report-table-panel">
+        <div class="panel-heading report-table-heading">
+          <div>
+            <h2>Opportunity report</h2>
+            <p>Detailed view of opportunities in the selected period</p>
+          </div>
+          <div class="report-table-filters">
+            <input type="search" id="reportSearch" placeholder="Search opportunities..." aria-label="Search opportunities">
+            <select id="reportStatusFilter" aria-label="Filter by status">
+              <option value="all">All statuses</option>
+              <option value="Identified">Identified</option>
+              <option value="Under Review">Under Review</option>
+              <option value="Go / No-Go">Go / No-Go</option>
+              <option value="In Proposal">In Proposal</option>
+              <option value="Submitted">Submitted</option>
+              <option value="Tracking">Tracking</option>
+              <option value="Awarded">Awarded</option>
+              <option value="Lost">Lost</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-scroll">
+          <table class="report-table">
+            <thead>
+              <tr>
+                <th>OPPORTUNITY</th>
+                <th>AGENCY</th>
+                <th>EST. VALUE</th>
+                <th>STATUS</th>
+                <th>DEADLINE</th>
+              </tr>
+            </thead>
+            <tbody id="reportTableBody"></tbody>
+          </table>
+        </div>
+
+        <div class="report-table-footer">
+          <span id="reportResultsCount">Showing 0 opportunities</span>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <span>© 2026 BidFlow. Procurement, organized.</span>
+        <span>Reports · Workspace analytics</span>
+      </footer>
+    </main>
+  </div>
+
+  <script src="js/store.js"></script>
+  <script src="js/reports.js"></script>
+</body>
+</html>

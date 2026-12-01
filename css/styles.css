@@ -1,0 +1,1168 @@
+
+/* =========================================================
+   1. RESET E VARIÁVEIS GLOBAIS
+========================================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --navy: #172b4d;
+    --navy2: #20385f;
+    --blue: #3977ed;
+    --text: #17243b;
+    --muted: #8490a3;
+    --line: #e9edf3;
+    --bg: #f6f8fb;
+    --green: #16a477;
+
+    font-family: "DM Sans", sans-serif;
+}
+
+/* =========================================================
+   2. CONFIGURAÇÕES GERAIS
+========================================================= */
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 14px;
+}
+
+.app-shell {
+    min-height: 100vh;
+}
+
+/* =========================================================
+   3. SIDEBAR E NAVEGAÇÃO
+========================================================= */
+
+.sidebar {
+    width: 246px;
+    background: var(--navy);
+    color: #fff;
+    position: fixed;
+    inset: 0 auto 0 0;
+    padding: 28px 18px 16px;
+    display: flex;
+    flex-direction: column;
+    z-index: 5;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    color: white;
+    text-decoration: none;
+    font: 800 23px Manrope, sans-serif;
+    letter-spacing: -1px;
+    padding: 0 12px 45px;
+}
+
+.brand-light {
+    font-weight: 500;
+    color: #a9bbd6;
+}
+
+.brand-mark {
+    height: 27px;
+    width: 27px;
+    display: flex;
+    align-items: flex-end;
+    gap: 3px;
+}
+
+.brand-mark span {
+    display: block;
+    width: 6px;
+    border-radius: 4px;
+    background: #75a5ff;
+    transform: skew(-22deg);
+}
+
+.brand-mark span:nth-child(1) {
+    height: 13px;
+}
+
+.brand-mark span:nth-child(2) {
+    height: 21px;
+}
+
+.brand-mark span:nth-child(3) {
+    height: 27px;
+}
+
+.workspace-label {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: #8193af;
+    font-weight: 700;
+    padding: 0 13px 12px;
+}
+
+.main-nav {
+    display: grid;
+    gap: 5px;
+}
+
+.nav-link {
+    height: 44px;
+    padding: 0 13px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    color: #b6c3d6;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background: #2b4267;
+    color: #fff;
+}
+
+.nav-link.active {
+    box-shadow: inset 3px 0 #6fa0ff;
+}
+
+.nav-icon {
+    font-size: 17px;
+    width: 18px;
+    text-align: center;
+    color: #a9bad2;
+}
+
+.nav-count {
+    margin-left: auto;
+    background: #405a82;
+    color: #dce8fa;
+    border-radius: 12px;
+    padding: 2px 8px;
+    font-size: 10px;
+}
+
+.tools-label {
+    margin-top: 34px;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+}
+
+/* =========================================================
+   4. SIDEBAR - HELP CARD E PERFIL
+========================================================= */
+
+.help-card {
+    background: #233b60;
+    border: 1px solid #354d70;
+    border-radius: 10px;
+    padding: 15px;
+    margin: 0 2px 20px;
+}
+
+.help-icon {
+    width: 23px;
+    height: 23px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: #3e5c87;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.help-card strong {
+    font-size: 12px;
+}
+
+.help-card p {
+    font-size: 11px;
+    line-height: 1.5;
+    color: #aebdd1;
+    margin: 6px 0 12px;
+}
+
+.help-card a {
+    font-size: 11px;
+    color: #8db4ff;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.help-card a span {
+    float: right;
+}
+
+.profile {
+    border-top: 1px solid #344867;
+    padding: 17px 5px 0;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.avatar,
+.top-avatar {
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #f0d9c8;
+    color: #7e4b36;
+    font-weight: 700;
+    font-size: 11px;
+}
+
+.profile-copy {
+    display: grid;
+    gap: 3px;
+}
+
+.profile-copy strong {
+    font-size: 11px;
+}
+
+.profile-copy span {
+    font-size: 10px;
+    color: #9eafc6;
+}
+
+.profile-more {
+    margin-left: auto;
+    color: #9eafc6;
+    letter-spacing: 2px;
+}
+
+/* =========================================================
+   5. CONTEÚDO PRINCIPAL
+========================================================= */
+
+.main-content {
+    margin-left: 246px;
+    padding: 0 38px;
+    max-width: 1800px;
+}
+
+/* =========================================================
+   6. TOPBAR
+========================================================= */
+
+.topbar {
+    height: 76px;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.breadcrumb {
+    font-size: 12px;
+    color: #9aa4b4;
+}
+
+.breadcrumb span {
+    padding: 0 10px;
+    color: #c1c8d2;
+}
+
+.breadcrumb strong {
+    color: #47566c;
+    font-weight: 600;
+}
+
+.topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 19px;
+}
+
+.date-chip {
+    border: 1px solid var(--line);
+    background: #fff;
+    border-radius: 7px;
+    padding: 9px 12px;
+    color: #657187;
+    font-size: 11px;
+}
+
+.date-chip span {
+    font-size: 15px;
+    margin-right: 6px;
+}
+
+.icon-button {
+    border: 0;
+    background: none;
+    color: #68758a;
+    font-size: 20px;
+    position: relative;
+}
+
+.notification i {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: #f18a61;
+    border-radius: 50%;
+    right: 1px;
+    top: 2px;
+    border: 1px solid white;
+}
+
+.top-avatar {
+    width: 31px;
+    height: 31px;
+}
+
+.mobile-menu {
+    display: none;
+}
+
+/* =========================================================
+   7. TÍTULOS E CABEÇALHOS DAS PÁGINAS
+========================================================= */
+
+.page-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding: 34px 0 25px;
+}
+
+.eyebrow {
+    font-size: 9px;
+    letter-spacing: 1.6px;
+    color: #8290a5;
+    font-weight: 700;
+    margin: 0 0 8px;
+}
+
+.page-heading h1 {
+    font: 800 25px Manrope, sans-serif;
+    letter-spacing: -.8px;
+    margin: 0;
+    color: #1b2b45;
+}
+
+.wave {
+    font-size: 19px;
+    color: #e9a34a;
+}
+
+.subtitle {
+    margin: 8px 0 0;
+    color: #8a95a7;
+    font-size: 12px;
+}
+
+/* =========================================================
+   8. BOTÕES
+========================================================= */
+
+.primary-button {
+    border: 0;
+    background: var(--blue);
+    color: #fff;
+    border-radius: 7px;
+    padding: 11px 16px;
+    font: 600 11px "DM Sans";
+    box-shadow: 0 3px 8px #3977ed24;
+    cursor: pointer;
+}
+
+.primary-button:hover {
+    background: #2866dc;
+}
+
+.primary-button span {
+    font-size: 16px;
+    vertical-align: -1px;
+    margin-right: 5px;
+}
+
+.secondary-button {
+    border: 1px solid var(--line);
+    background: white;
+    color: #647188;
+    border-radius: 7px;
+    padding: 10px 15px;
+    font: 600 11px "DM Sans";
+    cursor: pointer;
+}
+
+/* =========================================================
+   9. CARDS E INDICADORES
+========================================================= */
+
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+.metric-card,
+.panel {
+    background: #fff;
+    border: 1px solid #edf0f4;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px #1b345008;
+}
+
+.metric-card {
+    padding: 17px 18px 15px;
+}
+
+.metric-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #7e899a;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.metric-icon {
+    width: 31px;
+    height: 31px;
+    display: grid;
+    place-items: center;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+.metric-icon.blue {
+    background: #edf3ff;
+    color: #4a7fe9;
+}
+
+.metric-icon.purple {
+    background: #f2efff;
+    color: #9074e9;
+}
+
+.metric-icon.orange {
+    background: #fff3e8;
+    color: #e49a4c;
+}
+
+.metric-icon.green {
+    background: #e8f8f1;
+    color: #36a77e;
+}
+
+.metric-value {
+    font: 800 25px Manrope, sans-serif;
+    letter-spacing: -.7px;
+    margin: 10px 0 8px;
+}
+
+.metric-foot {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 10px;
+    color: #a0a9b6;
+}
+
+.trend {
+    font-weight: 700;
+}
+
+.trend.positive {
+    color: #19a779;
+}
+
+/* =========================================================
+   10. GRÁFICOS E PAINÉIS ANALÍTICOS
+========================================================= */
+
+.analytics-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) minmax(280px, 1fr);
+    gap: 16px;
+    margin-top: 17px;
+}
+
+.panel {
+    padding: 19px 20px;
+}
+
+.panel-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+}
+
+.panel-heading h2 {
+    font: 700 13px Manrope, sans-serif;
+    margin: 0;
+    color: #263750;
+}
+
+.panel-heading p {
+    font-size: 10px;
+    color: #9aa4b2;
+    margin: 6px 0 0;
+}
+
+.panel-heading select,
+.table-tools select {
+    border: 1px solid var(--line);
+    background: #fff;
+    color: #758196;
+    border-radius: 6px;
+    padding: 8px 10px;
+    font: 500 10px "DM Sans";
+    outline: none;
+}
+
+.chart-wrap {
+    height: 205px;
+    margin-top: 17px;
+}
+
+.donut-wrap {
+    height: 158px;
+    width: 100%;
+    max-width: 190px;
+    margin: 8px auto 6px;
+    position: relative;
+}
+
+.donut-center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+}
+
+.donut-center strong {
+    font: 800 23px Manrope;
+}
+
+.donut-center span {
+    font-size: 9px;
+    color: #9aa4b2;
+    margin-top: 2px;
+}
+
+/* =========================================================
+   11. LEGENDA DOS GRÁFICOS
+========================================================= */
+
+.legend {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 8px;
+    margin-top: 8px;
+}
+
+.legend div {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 9px;
+    color: #8994a4;
+}
+
+.legend strong {
+    margin-left: auto;
+    color: #3d4c62;
+    font-size: 10px;
+}
+
+.legend-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+}
+
+.dot-blue {
+    background: #4d82ed;
+}
+
+.dot-purple {
+    background: #9278e8;
+}
+
+.dot-orange {
+    background: #f0a45d;
+}
+
+.dot-green {
+    background: #43b78a;
+}
+.dot-red {
+    background: #e45b5b;
+}
+
+/* =========================================================
+   12. TABELAS E FERRAMENTAS
+========================================================= */
+
+.bottom-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) minmax(280px, 1fr);
+    gap: 16px;
+    margin-top: 17px;
+}
+
+.table-heading {
+    align-items: center;
+}
+
+.text-link {
+    font-size: 10px;
+    color: #3977ed;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.text-link span {
+    font-size: 15px;
+    margin-left: 3px;
+}
+
+.table-tools {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 18px 0 12px;
+}
+
+.search-box {
+    height: 32px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    padding: 0 9px;
+    gap: 7px;
+    flex: 1;
+    max-width: 230px;
+    color: #9aa4b2;
+}
+
+.search-box span {
+    font-size: 19px;
+}
+
+.search-box input {
+    border: 0;
+    outline: 0;
+    width: 100%;
+    font: 10px "DM Sans";
+    color: #536177;
+}
+
+.search-box input::placeholder {
+    color: #aab2bf;
+}
+
+.table-scroll {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    white-space: nowrap;
+}
+
+th {
+    text-align: left;
+    color: #a0a9b6;
+    font-size: 8px;
+    letter-spacing: .7px;
+    font-weight: 700;
+    padding: 11px 9px;
+    border-bottom: 1px solid #edf0f4;
+}
+
+td {
+    padding: 13px 9px;
+    border-bottom: 1px solid #f0f2f5;
+    font-size: 10px;
+    color: #68758a;
+}
+
+td:first-child {
+    color: #30415b;
+    font-weight: 700;
+}
+
+.agency-cell {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.agency-logo {
+    width: 23px;
+    height: 23px;
+    border-radius: 6px;
+    background: #eef3fb;
+    color: #5376ae;
+    display: grid;
+    place-items: center;
+    font-size: 9px;
+    font-weight: 700;
+}
+
+/* =========================================================
+   13. STATUS DAS OPORTUNIDADES
+========================================================= */
+
+.status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    border-radius: 20px;
+    padding: 5px 8px;
+    font-size: 8px;
+    font-weight: 700;
+}
+
+.status-pill:before {
+    content: "";
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.status-Identified {
+    background: #edf3ff;
+    color: #4b7ce0;
+}
+
+.status-Under-Review {
+    background: #f2efff;
+    color: #886fe0;
+}
+
+.status-In-Proposal {
+    background: #fff4e9;
+    color: #d99142;
+}
+
+.status-Submitted {
+    background: #eaf8f2;
+    color: #269b70;
+}
+
+.status-Go-No-Go {
+    background: #eef2fa;
+    color: #6d91c9;
+}
+
+.status-Tracking {
+    background: #eaf6f9;
+    color: #3f8aa6;
+}
+
+.status-Awarded {
+    background: #e6f6ee;
+    color: #16a477;
+}
+
+.status-Lost {
+    background: #fff0ef;
+    color: #c8665e;
+}
+
+/* =========================================================
+   14. RODAPÉ E PAGINAÇÃO
+========================================================= */
+
+.table-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 13px;
+    color: #a0a9b6;
+    font-size: 9px;
+}
+
+.pagination {
+    display: flex;
+    gap: 4px;
+}
+
+.pagination button {
+    width: 23px;
+    height: 23px;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    background: #fff;
+    color: #8591a2;
+    font-size: 10px;
+}
+
+.pagination button.current-page {
+    background: #edf3ff;
+    border-color: #dbe7ff;
+    color: #3977ed;
+}
+
+.pagination button:disabled {
+    opacity: .4;
+}
+
+.footer {
+    display: flex;
+    justify-content: space-between;
+    padding: 22px 0 18px;
+    color: #a7afbb;
+    font-size: 9px;
+}
+
+/* =========================================================
+   15. PRAZOS E CALENDÁRIO
+========================================================= */
+
+.deadlines-panel {
+    padding-bottom: 10px;
+}
+
+.deadline-list {
+    margin-top: 16px;
+}
+
+.deadline-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 0;
+    border-bottom: 1px solid #f0f2f5;
+}
+
+.deadline-item:last-child {
+    border: 0;
+}
+
+.calendar-date {
+    width: 37px;
+    height: 41px;
+    border: 1px solid #edf0f4;
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.calendar-date span {
+    font-size: 7px;
+    letter-spacing: .7px;
+    color: #9aa4b2;
+    font-weight: 700;
+}
+
+.calendar-date strong {
+    font: 700 15px Manrope;
+    color: #34455f;
+}
+
+.deadline-copy {
+    min-width: 0;
+    display: grid;
+    gap: 3px;
+    flex: 1;
+}
+
+.deadline-copy strong {
+    font-size: 10px;
+    color: #3d4c62;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.deadline-copy span {
+    font-size: 8px;
+    color: #929dad;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.deadline-copy small {
+    font-size: 8px;
+    color: #b0b8c3;
+}
+
+.deadline-tag {
+    font-size: 8px;
+    color: #8995a6;
+    background: #f4f6f9;
+    padding: 5px 7px;
+    border-radius: 5px;
+    white-space: nowrap;
+}
+
+.deadline-tag.urgent {
+    background: #fff0eb;
+    color: #e27d5c;
+}
+
+/* =========================================================
+   16. MODAIS E FORMULÁRIOS
+========================================================= */
+
+.dialog-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 20px;
+}
+
+.dialog-heading h2 {
+    font: 800 20px Manrope;
+    margin: 0;
+}
+
+.close-dialog {
+    border: 0;
+    background: none;
+    font-size: 24px;
+    color: #8a95a7;
+    cursor: pointer;
+}
+
+dialog {
+    border: 0;
+    border-radius: 12px;
+    padding: 25px;
+    width: min(480px, calc(100% - 30px));
+    box-shadow: 0 20px 70px #15284730;
+}
+
+dialog::backdrop {
+    background: #13233c70;
+    backdrop-filter: blur(3px);
+}
+
+dialog form > label,
+.form-row label {
+    display: grid;
+    gap: 7px;
+    margin: 13px 0;
+    color: #526078;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+dialog input,
+dialog select {
+    width: 100%;
+    border: 1px solid #e3e8ef;
+    border-radius: 6px;
+    padding: 10px;
+    font: 11px "DM Sans";
+    outline: none;
+    color: #34455f;
+}
+
+dialog input:focus,
+dialog select:focus {
+    border-color: #6b98f0;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 22px;
+}
+
+/* =========================================================
+   17. RESPONSIVIDADE - TABLETS E TELAS MÉDIAS
+========================================================= */
+
+@media (max-width: 1150px) {
+
+    .main-content {
+        padding: 0 24px;
+    }
+
+    .sidebar {
+        width: 220px;
+    }
+
+    .main-content {
+        margin-left: 220px;
+    }
+
+    .metrics-grid {
+        gap: 10px;
+    }
+
+    .metric-card {
+        padding: 14px;
+    }
+
+    .analytics-grid,
+    .bottom-grid {
+        grid-template-columns: minmax(0, 1.4fr) minmax(260px, 1fr);
+    }
+}
+
+@media (max-width: 900px) {
+
+    .analytics-grid,
+    .bottom-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .status-panel {
+        min-height: 300px;
+    }
+
+    .donut-wrap {
+        height: 150px;
+    }
+
+    .metrics-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* =========================================================
+   18. RESPONSIVIDADE - CELULARES
+========================================================= */
+
+@media (max-width: 650px) {
+
+    .sidebar {
+        transform: translateX(-100%);
+        transition: transform .25s ease;
+        width: 250px;
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+        box-shadow: 15px 0 40px #14213b30;
+    }
+
+    .main-content {
+        margin-left: 0;
+        padding: 0 16px;
+    }
+
+    .topbar {
+        height: 62px;
+    }
+
+    .mobile-menu {
+        display: block;
+        border: 0;
+        background: none;
+        color: #536177;
+        font-size: 20px;
+        margin-right: 12px;
+    }
+
+    .breadcrumb {
+        margin-right: auto;
+    }
+
+    .topbar-actions {
+        gap: 10px;
+    }
+
+    .date-chip {
+        display: none;
+    }
+
+    .page-heading {
+        align-items: flex-start;
+        gap: 15px;
+        flex-direction: column;
+        padding: 25px 0 20px;
+    }
+
+    .page-heading h1 {
+        font-size: 21px;
+    }
+
+    .metrics-grid {
+        gap: 9px;
+    }
+
+    .metric-card {
+        padding: 13px;
+    }
+
+    .metric-value {
+        font-size: 22px;
+    }
+
+    .metric-top {
+        font-size: 10px;
+    }
+
+    .metric-foot {
+        font-size: 9px;
+    }
+
+    .panel {
+        padding: 16px 13px;
+    }
+
+    .panel-heading h2 {
+        font-size: 12px;
+    }
+
+    .table-heading {
+        gap: 10px;
+    }
+
+    .table-heading p {
+        max-width: 220px;
+        line-height: 1.4;
+    }
+
+    .table-tools {
+        flex-wrap: wrap;
+    }
+
+    .search-box {
+        max-width: none;
+    }
+
+    .table-tools select {
+        flex: 1;
+    }
+
+    .footer {
+        gap: 8px;
+        line-height: 1.5;
+    }
+
+    .footer span:last-child {
+        text-align: right;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+}

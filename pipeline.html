@@ -1,0 +1,567 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BidFlow | Bid Pipeline</title>
+    <link rel="icon" type="image/png" href="imagens/logo_transparente.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/pipeline.css">
+</head>
+
+<body>
+
+<div class="app-shell">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+
+    <a class="brand" href="index.html">
+      <span class="brand-mark">
+        <span></span>
+        <span></span>
+        <span></span>
+      </span>
+
+      <span>
+        Bid<span class="brand-light">Flow</span>
+      </span>
+    </a>
+
+    <div class="workspace-label">WORKSPACE</div>
+
+    <nav class="main-nav">
+
+      <a class="nav-link" href="index.html">
+        <span class="nav-icon">▦</span>
+        Dashboard
+      </a>
+
+      <a class="nav-link" href="opportunities.html">
+        <span class="nav-icon">▤</span>
+        Opportunities
+      </a>
+
+      <a class="nav-link active" href="pipeline.html">
+        <span class="nav-icon">⇄</span>
+        Bid pipeline
+      </a>
+
+      <a class="nav-link" href="suppliers.html">
+        <span class="nav-icon">♧</span>
+        Suppliers
+      </a>
+
+      <a class="nav-link" href="calendar.html">
+        <span class="nav-icon">▦</span>
+        Calendar
+      </a>
+
+    </nav>
+
+    <div class="workspace-label tools-label">MANAGEMENT</div>
+
+    <nav class="main-nav">
+
+      <a class="nav-link" href="reports.html">
+        <span class="nav-icon">▧</span>
+        Reports
+      </a>
+
+      <a class="nav-link" href="settings.html">
+        <span class="nav-icon">⚙</span>
+        Settings
+      </a>
+
+    </nav>
+
+
+    <!-- SIDEBAR PROFILE -->
+    <div class="sidebar-bottom">
+
+      <div class="profile">
+
+        <div class="avatar">BP</div>
+
+        <div class="profile-copy">
+          <strong>Beatriz Pfeffer</strong>
+          <span>Workspace Admin</span>
+        </div>
+
+        <span class="profile-more">•••</span>
+
+      </div>
+
+    </div>
+
+  </aside>
+
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+
+      <button
+        class="mobile-menu"
+        id="mobileMenu"
+        aria-label="Toggle menu"
+      >
+        ☰
+      </button>
+
+      <div class="breadcrumb">
+        <a href="index.html">Workspace</a>
+        <span>/</span>
+        <strong>Bid pipeline</strong>
+      </div>
+
+      <div class="topbar-actions">
+
+        <div class="date-chip">
+          <span>◷</span>
+          November 2026
+        </div>
+
+        <button
+          class="icon-button notification"
+          aria-label="Notifications"
+        >
+          ♧
+          <i></i>
+        </button>
+
+        <div class="top-avatar">BP</div>
+
+      </div>
+
+    </header>
+
+
+    <!-- PAGE HEADING -->
+    <section class="page-heading">
+
+      <div>
+        <p class="eyebrow">PROCUREMENT MANAGEMENT</p>
+
+        <h1>Bid pipeline</h1>
+
+        <p class="subtitle">
+          Track every opportunity from initial identification to award decision.
+        </p>
+      </div>
+
+      <a
+        class="primary-button pipeline-add"
+        href="opportunities.html"
+      >
+        <span>＋</span>
+        Manage opportunities
+      </a>
+
+    </section>
+
+
+    <!-- PIPELINE METRICS -->
+    <section class="pipeline-stats">
+
+      <article class="metric-card">
+
+        <div class="metric-top">
+          <span>Active bids</span>
+          <span class="metric-icon blue">⇄</span>
+        </div>
+
+        <div class="metric-value" id="activeCount">0</div>
+
+        <div class="metric-foot">
+          Currently moving through pipeline
+        </div>
+
+      </article>
+
+
+      <article class="metric-card">
+
+        <div class="metric-top">
+          <span>In proposal</span>
+          <span class="metric-icon orange">▤</span>
+        </div>
+
+        <div class="metric-value" id="proposalCount">0</div>
+
+        <div class="metric-foot">
+          Proposals in preparation
+        </div>
+
+      </article>
+
+
+      <article class="metric-card">
+
+        <div class="metric-top">
+          <span>Submitted</span>
+          <span class="metric-icon green">↗</span>
+        </div>
+
+        <div class="metric-value" id="submittedCount">0</div>
+
+        <div class="metric-foot">
+          Awaiting agency decision
+        </div>
+
+      </article>
+
+
+      <article class="metric-card">
+
+        <div class="metric-top">
+          <span>Pipeline value</span>
+          <span class="metric-icon purple">$</span>
+        </div>
+
+        <div class="metric-value" id="pipelineValue">$0</div>
+
+        <div class="metric-foot">
+          Estimated value of active bids
+        </div>
+
+      </article>
+
+    </section>
+
+
+    <!-- PIPELINE BOARD -->
+    <section class="panel pipeline-panel">
+
+      <!-- PIPELINE TOOLBAR -->
+      <div class="pipeline-toolbar">
+
+        <div>
+          <h2>Opportunity workflow</h2>
+
+          <p>
+            Drag a card to another stage, or use its stage menu.
+          </p>
+        </div>
+
+        <div class="pipeline-tools">
+
+          <div class="search-box">
+            <span>⌕</span>
+
+            <input
+              id="pipelineSearch"
+              type="search"
+              placeholder="Search opportunities..."
+            >
+          </div>
+
+          <select
+            id="priorityFilter"
+            aria-label="Filter by priority"
+          >
+            <option value="">All priorities</option>
+            <option>High</option>
+            <option>Medium</option>
+            <option>Low</option>
+          </select>
+
+        </div>
+
+      </div>
+
+
+      <!-- KANBAN BOARD -->
+      <div class="pipeline-board" id="pipelineBoard">
+
+
+        <!-- IDENTIFIED -->
+        <section
+          class="pipeline-column"
+          data-status="Identified"
+        >
+
+          <header>
+
+            <div class="column-title">
+              <span class="column-dot dot-identified"></span>
+              <h3>Identified</h3>
+              <span class="column-count" id="count-Identified">0</span>
+            </div>
+
+            <div class="column-total" id="value-Identified">
+              $0
+            </div>
+
+          </header>
+
+          <div
+            class="column-cards"
+            id="cards-Identified"
+          ></div>
+
+        </section>
+
+
+        <!-- UNDER REVIEW -->
+        <section
+          class="pipeline-column"
+          data-status="Under Review"
+        >
+
+          <header>
+
+            <div class="column-title">
+              <span class="column-dot dot-review"></span>
+              <h3>Under Review</h3>
+              <span class="column-count" id="count-Under-Review">0</span>
+            </div>
+
+            <div class="column-total" id="value-Under-Review">
+              $0
+            </div>
+
+          </header>
+
+          <div
+            class="column-cards"
+            id="cards-Under-Review"
+          ></div>
+
+        </section>
+
+
+        <!-- GO / NO-GO -->
+        <section
+          class="pipeline-column"
+          data-status="Go / No-Go"
+        >
+
+          <header>
+
+            <div class="column-title">
+              <span class="column-dot dot-decision"></span>
+              <h3>Go / No-Go</h3>
+              <span class="column-count" id="count-Go-No-Go">0</span>
+            </div>
+
+            <div class="column-total" id="value-Go-No-Go">
+              $0
+            </div>
+
+          </header>
+
+          <div
+            class="column-cards"
+            id="cards-Go-No-Go"
+          ></div>
+
+        </section>
+
+
+        <!-- IN PROPOSAL -->
+        <section
+          class="pipeline-column"
+          data-status="In Proposal"
+        >
+
+          <header>
+
+            <div class="column-title">
+              <span class="column-dot dot-proposal"></span>
+              <h3>In Proposal</h3>
+              <span class="column-count" id="count-In-Proposal">0</span>
+            </div>
+
+            <div class="column-total" id="value-In-Proposal">
+              $0
+            </div>
+
+          </header>
+
+          <div
+            class="column-cards"
+            id="cards-In-Proposal"
+          ></div>
+
+        </section>
+
+
+        <!-- SUBMITTED -->
+        <section
+          class="pipeline-column"
+          data-status="Submitted"
+        >
+
+          <header>
+
+            <div class="column-title">
+              <span class="column-dot dot-submitted"></span>
+              <h3>Submitted</h3>
+              <span class="column-count" id="count-Submitted">0</span>
+            </div>
+
+            <div class="column-total" id="value-Submitted">
+              $0
+            </div>
+
+          </header>
+
+          <div
+            class="column-cards"
+            id="cards-Submitted"
+          ></div>
+
+        </section>
+
+
+        <!-- TRACKING -->
+        <section
+          class="pipeline-column"
+          data-status="Tracking"
+        >
+
+          <header>
+
+            <div class="column-title">
+              <span class="column-dot dot-tracking"></span>
+              <h3>Tracking</h3>
+              <span class="column-count" id="count-Tracking">0</span>
+            </div>
+
+            <div class="column-total" id="value-Tracking">
+              $0
+            </div>
+
+          </header>
+
+          <div
+            class="column-cards"
+            id="cards-Tracking"
+          ></div>
+
+        </section>
+
+
+        <!-- AWARDED -->
+        <section
+          class="pipeline-column"
+          data-status="Awarded"
+        >
+
+          <header>
+
+            <div class="column-title">
+              <span class="column-dot dot-awarded"></span>
+              <h3>Awarded</h3>
+              <span class="column-count" id="count-Awarded">0</span>
+            </div>
+
+            <div class="column-total" id="value-Awarded">
+              $0
+            </div>
+
+          </header>
+
+          <div
+            class="column-cards"
+            id="cards-Awarded"
+          ></div>
+
+        </section>
+
+
+        <!-- LOST -->
+        <section
+          class="pipeline-column"
+          data-status="Lost"
+        >
+
+          <header>
+
+            <div class="column-title">
+              <span class="column-dot dot-lost"></span>
+              <h3>Lost</h3>
+              <span class="column-count" id="count-Lost">0</span>
+            </div>
+
+            <div class="column-total" id="value-Lost">
+              $0
+            </div>
+
+          </header>
+
+          <div
+            class="column-cards"
+            id="cards-Lost"
+          ></div>
+
+        </section>
+
+      </div>
+
+
+      <!-- PIPELINE LEGEND -->
+      <div class="pipeline-legend">
+
+        <span>
+          <i class="legend-priority high"></i>
+          High priority
+        </span>
+
+        <span>
+          <i class="legend-priority medium"></i>
+          Medium priority
+        </span>
+
+        <span>
+          <i class="legend-priority low"></i>
+          Low priority
+        </span>
+
+        <span class="legend-note">
+          Changes are saved in this browser.
+        </span>
+
+      </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+      <span>
+        © 2026 BidFlow. Procurement, organized.
+      </span>
+
+      <span>
+        Bid pipeline module · Sample data
+      </span>
+
+    </footer>
+
+  </main>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+<script src="js/store.js"></script>
+  <script src="js/pipeline.js"></script>
+
+</body>
+</html>

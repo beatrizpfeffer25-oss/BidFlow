@@ -1,0 +1,360 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="BidFlow workspace settings" />
+  <title>BidFlow | Settings</title>
+    <link rel="icon" type="image/png" href="imagens/logo_transparente.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/settings.css" />
+</head>
+
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="index.html" aria-label="BidFlow home">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span>Bid<span class="brand-light">Flow</span></span>
+      </a>
+
+      <div class="workspace-label">WORKSPACE</div>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link" href="index.html"><span class="nav-icon">▦</span>Dashboard</a>
+        <a class="nav-link" href="opportunities.html"><span class="nav-icon">▤</span>Opportunities</a>
+        <a class="nav-link" href="pipeline.html"><span class="nav-icon">⇄</span>Bid pipeline</a>
+        <a class="nav-link" href="suppliers.html"><span class="nav-icon">♧</span>Suppliers</a>
+        <a class="nav-link" href="calendar.html"><span class="nav-icon">▦</span>Calendar</a>
+      </nav>
+
+      <div class="workspace-label tools-label">MANAGEMENT</div>
+
+      <nav class="main-nav" aria-label="Management navigation">
+        <a class="nav-link" href="reports.html"><span class="nav-icon">▧</span>Reports</a>
+        <a class="nav-link active" href="settings.html"><span class="nav-icon">⚙</span>Settings</a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="profile">
+          <div class="avatar">BP</div>
+          <div class="profile-copy">
+            <strong>Beatriz Pfeffer</strong>
+            <span>Workspace Admin</span>
+          </div>
+          <span class="profile-more">•••</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Toggle menu">☰</button>
+
+        <div class="breadcrumb">
+          Workspace <span>/</span> <strong>Settings</strong>
+        </div>
+
+        <div class="topbar-actions">
+          <div class="date-chip"><span>◷</span> <span id="settingsDate">November 2026</span></div>
+          <button class="icon-button notification" aria-label="Notifications">♧<i></i></button>
+          <div class="top-avatar">BP</div>
+        </div>
+      </header>
+
+      <section class="page-heading settings-heading">
+        <div>
+          <p class="eyebrow">WORKSPACE MANAGEMENT</p>
+          <h1>Settings</h1>
+          <p class="subtitle">Manage your workspace, preferences and procurement data.</p>
+        </div>
+      </section>
+
+      <div class="settings-layout">
+
+        <!-- SETTINGS NAVIGATION -->
+        <aside class="settings-sidebar">
+          <p class="settings-nav-label">GENERAL</p>
+
+          <a href="#workspace" class="settings-nav-link active">
+            <span>▣</span> Workspace profile
+          </a>
+
+          <a href="#preferences" class="settings-nav-link">
+            <span>⚙</span> Preferences
+          </a>
+
+          <p class="settings-nav-label">PROCUREMENT</p>
+
+          <a href="#opportunity-settings" class="settings-nav-link">
+            <span>▤</span> Opportunity settings
+          </a>
+
+          <p class="settings-nav-label">DATA</p>
+
+          <a href="#data-management" class="settings-nav-link">
+            <span>⇅</span> Data management
+          </a>
+        </aside>
+
+        <!-- SETTINGS CONTENT -->
+        <div class="settings-content">
+
+          <!-- WORKSPACE PROFILE -->
+          <section class="panel settings-section" id="workspace">
+            <div class="settings-section-heading">
+              <div>
+                <h2>Workspace profile</h2>
+                <p>Update your workspace information and identification.</p>
+              </div>
+              <span class="settings-section-icon">▣</span>
+            </div>
+
+            <form id="workspaceForm">
+              <div class="workspace-identity">
+                <div class="workspace-logo">BF</div>
+                <div>
+                  <strong>BidFlow Workspace</strong>
+                  <span>Procurement management workspace</span>
+                </div>
+              </div>
+
+              <div class="settings-form-grid">
+                <label>
+                  Workspace name
+                  <input type="text" id="workspaceName" name="workspaceName" value="BidFlow Workspace" required>
+                </label>
+
+                <label>
+                  Administrator
+                  <input type="text" id="adminName" name="adminName" value="Beatriz Pfeffer" required>
+                </label>
+
+                <label>
+                  Contact email
+                  <input type="email" id="adminEmail" name="adminEmail" placeholder="admin@example.com">
+                </label>
+
+                <label>
+                  Organization
+                  <input type="text" id="organization" name="organization" placeholder="Your company name">
+                </label>
+
+                <label class="settings-full-width">
+                  Workspace description
+                  <textarea id="workspaceDescription" name="workspaceDescription" rows="3" placeholder="Describe your procurement workspace..."></textarea>
+                </label>
+              </div>
+
+              <div class="settings-actions">
+                <span class="save-feedback" id="workspaceFeedback"></span>
+                <button type="submit" class="primary-button">Save changes</button>
+              </div>
+            </form>
+          </section>
+
+          <!-- PREFERENCES -->
+          <section class="panel settings-section" id="preferences">
+            <div class="settings-section-heading">
+              <div>
+                <h2>Preferences</h2>
+                <p>Customize how information is displayed in BidFlow.</p>
+              </div>
+              <span class="settings-section-icon">⚙</span>
+            </div>
+
+            <form id="preferencesForm">
+              <div class="settings-form-grid">
+                <label>
+                  Language
+                  <select id="languagePreference">
+                    <option value="en">English</option>
+                    <option value="pt-BR">Português (Brasil)</option>
+                    <option value="es">Español</option>
+                  </select>
+                </label>
+
+                <label>
+                  Date format
+                  <select id="datePreference">
+                    <option value="MM/DD/YYYY">MM/DD/YYYY</option>
+                    <option value="DD/MM/YYYY">DD/MM/YYYY</option>
+                    <option value="YYYY-MM-DD">YYYY-MM-DD</option>
+                  </select>
+                </label>
+
+                <label>
+                  Currency
+                  <select id="currencyPreference">
+                    <option value="USD">USD - US Dollar</option>
+                    <option value="BRL">BRL - Brazilian Real</option>
+                    <option value="EUR">EUR - Euro</option>
+                  </select>
+                </label>
+
+                <label>
+                  Default opportunity view
+                  <select id="defaultView">
+                    <option value="opportunities.html">Opportunities</option>
+                    <option value="pipeline.html">Bid pipeline</option>
+                    <option value="index.html">Dashboard</option>
+                  </select>
+                </label>
+              </div>
+
+              <div class="settings-actions">
+                <span class="save-feedback" id="preferencesFeedback"></span>
+                <button type="submit" class="primary-button">Save preferences</button>
+              </div>
+            </form>
+          </section>
+
+          <!-- OPPORTUNITY SETTINGS -->
+          <section class="panel settings-section" id="opportunity-settings">
+            <div class="settings-section-heading">
+              <div>
+                <h2>Opportunity settings</h2>
+                <p>Configure the sources and workflow statuses used in your workspace.</p>
+              </div>
+              <span class="settings-section-icon">▤</span>
+            </div>
+
+            <div class="settings-subsection">
+              <div class="subsection-heading">
+                <div>
+                  <h3>Opportunity sources</h3>
+                  <p>Sources available when registering opportunities.</p>
+                </div>
+              </div>
+
+              <div class="settings-option-list" id="sourceList">
+                <label class="settings-option">
+                  <span>
+                    <strong>SAM.gov</strong>
+                    <small>Federal government opportunities</small>
+                  </span>
+                  <input type="checkbox" name="source" value="SAM.gov" checked>
+                </label>
+
+                <label class="settings-option">
+                  <span>
+                    <strong>HigherGov</strong>
+                    <small>Government contracting intelligence</small>
+                  </span>
+                  <input type="checkbox" name="source" value="HigherGov" checked>
+                </label>
+
+                <label class="settings-option">
+                  <span>
+                    <strong>GovWin</strong>
+                    <small>Market intelligence and opportunity research</small>
+                  </span>
+                  <input type="checkbox" name="source" value="GovWin" checked>
+                </label>
+
+                <label class="settings-option">
+                  <span>
+                    <strong>Agency Portal</strong>
+                    <small>Direct agency procurement websites</small>
+                  </span>
+                  <input type="checkbox" name="source" value="Agency Portal" checked>
+                </label>
+              </div>
+            </div>
+
+            <div class="settings-subsection">
+              <div class="subsection-heading">
+                <div>
+                  <h3>Workflow statuses</h3>
+                  <p>Stages used to organize the Bid Pipeline.</p>
+                </div>
+              </div>
+
+              <div class="workflow-status-list">
+                <span class="workflow-status status-identified">Identified</span>
+                <span class="workflow-status status-review">Under Review</span>
+                <span class="workflow-status status-go">Go / No-Go</span>
+                <span class="workflow-status status-proposal">In Proposal</span>
+                <span class="workflow-status status-submitted">Submitted</span>
+                <span class="workflow-status status-awarded">Awarded</span>
+                <span class="workflow-status status-lost">Lost</span>
+              </div>
+
+              <p class="settings-help-text">
+                These are the default demonstration workflow stages. Changing their names is not currently supported.
+              </p>
+            </div>
+
+            <div class="settings-actions">
+              <span class="save-feedback" id="sourcesFeedback"></span>
+              <button type="button" class="primary-button" id="saveSources">Save source preferences</button>
+            </div>
+          </section>
+
+          <!-- DATA MANAGEMENT -->
+          <section class="panel settings-section" id="data-management">
+            <div class="settings-section-heading">
+              <div>
+                <h2>Data management</h2>
+                <p>Export, restore and manage the data stored in your browser.</p>
+              </div>
+              <span class="settings-section-icon">⇅</span>
+            </div>
+
+            <div class="data-management-list">
+              <div class="data-action-row">
+                <div class="data-action-icon export-icon">↓</div>
+                <div class="data-action-copy">
+                  <strong>Export workspace backup</strong>
+                  <p>Download your opportunities, suppliers, calendar events and settings as a JSON file.</p>
+                </div>
+                <button type="button" class="secondary-button" id="exportBackup">Export backup</button>
+              </div>
+
+              <div class="data-action-row">
+                <div class="data-action-icon import-icon">↑</div>
+                <div class="data-action-copy">
+                  <strong>Restore workspace backup</strong>
+                  <p>Import a previously exported BidFlow JSON backup. Existing local data will be replaced.</p>
+                </div>
+                <button type="button" class="secondary-button" id="importBackupButton">Import backup</button>
+                <input type="file" id="importBackupFile" accept=".json,application/json" hidden>
+              </div>
+
+              <div class="data-action-row">
+                <div class="data-action-icon reset-icon">↺</div>
+                <div class="data-action-copy">
+                  <strong>Reset demonstration data</strong>
+                  <p>Remove locally stored BidFlow records and return the application to its initial demo state.</p>
+                </div>
+                <button type="button" class="danger-button" id="resetData">Reset data</button>
+              </div>
+            </div>
+
+            <div class="storage-info">
+              <span class="storage-info-icon">ⓘ</span>
+              <p>BidFlow currently stores data in your browser using localStorage. This is a frontend demonstration, not a cloud backup or shared database.</p>
+            </div>
+
+            <div class="settings-feedback" id="dataFeedback" role="status" aria-live="polite"></div>
+          </section>
+
+          <footer class="settings-footer">
+            <span>BidFlow Settings</span>
+            <span>Workspace configuration · Demo version</span>
+          </footer>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/store.js"></script>
+    <script src="js/settings.js"></script>
+</body>
+</html>

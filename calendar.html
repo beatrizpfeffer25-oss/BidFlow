@@ -1,0 +1,399 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>BidFlow | Calendar</title>
+  <link rel="icon" type="image/png" href="imagens/logo_transparente.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/calendar.css">
+
+</head>
+
+<body>
+<div class="app-shell">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+
+    <a class="brand" href="index.html">
+      <span class="brand-mark"><span></span><span></span><span></span></span>
+      <span>Bid<span class="brand-light">Flow</span></span>
+    </a>
+
+    <div class="workspace-label">WORKSPACE</div>
+
+    <nav class="main-nav">
+
+      <a class="nav-link" href="index.html">
+        <span class="nav-icon">▦</span>Dashboard
+      </a>
+
+      <a class="nav-link" href="opportunities.html">
+        <span class="nav-icon">▤</span>Opportunities
+      </a>
+
+      <a class="nav-link" href="pipeline.html">
+        <span class="nav-icon">⇄</span>Bid pipeline
+      </a>
+
+      <a class="nav-link" href="suppliers.html">
+        <span class="nav-icon">♧</span>Suppliers
+      </a>
+
+      <a class="nav-link active" href="calendar.html">
+        <span class="nav-icon">▦</span>Calendar
+      </a>
+
+    </nav>
+
+    <div class="workspace-label tools-label">MANAGEMENT</div>
+
+    <nav class="main-nav">
+      <a class="nav-link" href="reports.html">
+        <span class="nav-icon">▧</span>Reports
+      </a>
+
+      <a class="nav-link" href="settings.html">
+        <span class="nav-icon">⚙</span>Settings
+      </a>
+    </nav>
+<br>
+
+  
+      <div class="sidebar-bottom">
+        <div class="profile">
+          <div class="avatar">BP</div>
+          <div class="profile-copy">
+            <strong>Beatriz Pfeffer</strong>
+            <span>Workspace Admin</span>
+          </div>
+          <span class="profile-more">•••</span>
+        </div>
+      </div>
+    </aside>
+
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+
+      <button class="mobile-menu" id="mobileMenu" aria-label="Toggle menu">
+        ☰
+      </button>
+
+      <div class="breadcrumb">
+        <a href="index.html">Workspace</a>
+        <span>/</span>
+        <strong>Calendar</strong>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="date-chip">
+          <span>◷</span>
+          <span id="topbarMonth">November 2026</span>
+        </div>
+
+        <button class="icon-button notification" aria-label="Notifications">
+          ♧<i></i>
+        </button>
+
+        <div class="top-avatar">BP</div>
+      </div>
+
+    </header>
+
+    <!-- PAGE HEADING -->
+    <section class="page-heading">
+
+      <div>
+        <p class="eyebrow">PROCUREMENT MANAGEMENT</p>
+        <h1>Calendar</h1>
+        <p class="subtitle">
+          Track deadlines, meetings, follow-ups, and procurement activities.
+        </p>
+      </div>
+
+      <button class="primary-button" id="openCreateEvent">
+        <span>＋</span> Add event
+      </button>
+
+    </section>
+
+    <!-- CALENDAR METRICS -->
+    <section class="calendar-stats">
+
+      <article class="metric-card">
+        <div class="metric-top">
+          <span>Total events</span>
+          <span class="metric-icon blue">▦</span>
+        </div>
+        <div class="metric-value" id="totalEvents">0</div>
+        <div class="metric-foot">Registered activities</div>
+      </article>
+
+      <article class="metric-card">
+        <div class="metric-top">
+          <span>Upcoming</span>
+          <span class="metric-icon purple">◷</span>
+        </div>
+        <div class="metric-value" id="upcomingEvents">0</div>
+        <div class="metric-foot">Future scheduled events</div>
+      </article>
+
+      <article class="metric-card">
+        <div class="metric-top">
+          <span>This month</span>
+          <span class="metric-icon green">✓</span>
+        </div>
+        <div class="metric-value" id="monthlyEvents">0</div>
+        <div class="metric-foot">Events scheduled this month</div>
+      </article>
+
+      <article class="metric-card">
+        <div class="metric-top">
+          <span>Deadlines</span>
+          <span class="metric-icon orange">!</span>
+        </div>
+        <div class="metric-value" id="deadlineEvents">0</div>
+        <div class="metric-foot">Upcoming submission deadlines</div>
+      </article>
+
+    </section>
+
+    <!-- CALENDAR LAYOUT -->
+    <section class="calendar-layout">
+
+      <!-- MONTHLY CALENDAR -->
+      <div class="panel calendar-panel">
+
+        <div class="calendar-heading">
+
+          <div>
+            <h2 id="calendarMonthTitle">November 2026</h2>
+            <p>Monthly overview of your procurement activities.</p>
+          </div>
+
+          <div class="calendar-navigation">
+
+            <button
+              class="calendar-nav-button"
+              id="previousMonth"
+              aria-label="Previous month"
+            >‹</button>
+
+            <button
+              class="secondary-button today-button"
+              id="goToToday"
+            >Today</button>
+
+            <button
+              class="calendar-nav-button"
+              id="nextMonth"
+              aria-label="Next month"
+            >›</button>
+
+          </div>
+
+        </div>
+
+        <!-- WEEKDAYS -->
+        <div class="calendar-grid calendar-weekdays">
+          <div>Sun</div>
+          <div>Mon</div>
+          <div>Tue</div>
+          <div>Wed</div>
+          <div>Thu</div>
+          <div>Fri</div>
+          <div>Sat</div>
+        </div>
+
+        <!-- CALENDAR DAYS -->
+        <div
+          class="calendar-grid calendar-days"
+          id="calendarDays"
+        >
+          <!-- Generated by JavaScript -->
+        </div>
+
+        <!-- LEGEND -->
+        <div class="calendar-legend">
+
+          <span>
+            <i class="legend-dot deadline-dot"></i>
+            Deadline
+          </span>
+
+          <span>
+            <i class="legend-dot meeting-dot"></i>
+            Meeting
+          </span>
+
+          <span>
+            <i class="legend-dot followup-dot"></i>
+            Follow-up
+          </span>
+
+          <span>
+            <i class="legend-dot task-dot"></i>
+            Task
+          </span>
+
+        </div>
+
+      </div>
+
+      <!-- UPCOMING EVENTS -->
+      <aside class="panel upcoming-panel">
+
+        <div class="upcoming-heading">
+          <div>
+            <h2>Upcoming events</h2>
+            <p>Your next scheduled activities.</p>
+          </div>
+        </div>
+
+        <div class="upcoming-list" id="upcomingList">
+          <!-- Generated by JavaScript -->
+        </div>
+
+      </aside>
+
+    </section>
+
+    <footer class="footer">
+      <span>© 2026 BidFlow. Procurement, organized.</span>
+      <span>Calendar module · Sample data</span>
+    </footer>
+
+  </main>
+</div>
+
+<!-- EVENT MODAL -->
+<dialog id="eventModal">
+
+  <form id="eventForm">
+
+    <div class="dialog-heading">
+
+      <div>
+        <p class="eyebrow" id="eventFormEyebrow">NEW RECORD</p>
+        <h2 id="eventFormTitle">Add event</h2>
+      </div>
+
+      <button
+        type="button"
+        class="close-dialog"
+        id="closeEventModal"
+        aria-label="Close"
+      >×</button>
+
+    </div>
+
+    <input type="hidden" name="eventId">
+
+    <div class="form-grid">
+
+      <label class="span-2">
+        Event title *
+        <input
+          name="title"
+          required
+          maxlength="120"
+          placeholder="e.g. VA proposal submission"
+        >
+      </label>
+
+      <label>
+        Event type *
+        <select name="type" required>
+          <option value="Deadline">Deadline</option>
+          <option value="Meeting">Meeting</option>
+          <option value="Follow-up">Follow-up</option>
+          <option value="Task">Task</option>
+        </select>
+      </label>
+
+      <label>
+        Date *
+        <input
+          name="date"
+          type="date"
+          required
+        >
+      </label>
+
+      <label>
+        Time
+        <input
+          name="time"
+          type="time"
+        >
+      </label>
+
+      <label>
+        Status
+        <select name="status">
+          <option value="Pending">Pending</option>
+          <option value="Completed">Completed</option>
+        </select>
+      </label>
+
+      <label class="span-2">
+        Related opportunity
+        <input
+          name="opportunity"
+          list="opportunityOptions"
+          placeholder="Choose or type an opportunity"
+        >
+        <datalist id="opportunityOptions"></datalist>
+      </label>
+
+      <label class="span-2">
+        Description / Notes
+        <textarea
+          name="description"
+          rows="3"
+          placeholder="Add event details, contact information, or reminders..."
+        ></textarea>
+      </label>
+
+    </div>
+
+    <p class="form-note">
+      Fields marked with * are required.
+    </p>
+
+    <div class="dialog-actions">
+
+      <button
+        type="button"
+        class="secondary-button"
+        id="cancelEventModal"
+      >
+        Cancel
+      </button>
+
+      <button type="submit" class="primary-button">
+        Save event
+      </button>
+
+    </div>
+
+  </form>
+</dialog>
+
+<script src="js/store.js"></script>
+    <script src="js/calendar.js"></script>
+
+</body>
+</html>
